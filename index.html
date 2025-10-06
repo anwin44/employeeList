@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</head>
+<body>
+    
+    <div class="container">
+        <div class="row">
+            <div class="col-4"></div>
+            <div class="col-4 mt-5 bg-warning border border-3 border-dark rounded">
+                <h1>Employee List</h1>
+                <input id="Ename" type="text" placeholder="Enter The Employee Name" class="form-control mt-4"> <br>
+                <input id="phNo" type="text" placeholder="Enter The Employee Phone No" class="form-control"><br>
+                <button onclick="addEmployee()" class="btn btn-dark w-100">Add</button><br><br>
+                <table class="w-100 mb-3">
+                    <thead>
+                        <tr>
+                            <th class="border border-2 border-dark">Name</th>
+                            <th class="border border-2 border-dark">Phone No</th>
+                            <th class="border border-2 border-dark">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="data">
+
+                    </tbody>
+                </table>
+            </div>
+            <div class="col-4"></div>
+        </div>
+    </div>
+
+
+
+
+    <script>
+
+        function addEmployee(){
+           let EmpName=document.getElementById("Ename").value.trim()
+           console.log(EmpName);
+           let Phone=document.getElementById("phNo").value.trim()
+           console.log(Phone);
+
+
+           if(EmpName == '' && Phone=='' && Phone.length == 10){
+            alert("Please provide both input field")
+           }
+           else{
+            let tr=document.createElement('tr');
+
+            let tdName = document.createElement("td");
+            tdName.textContent = EmpName;
+
+            let tdPhone = document.createElement("td");
+            tdPhone.textContent = Phone;
+
+            let tdActions = document.createElement("td");
+            tdActions.innerHTML = `
+            <button class="btn btn-sm btn-primary me-2" onclick="editEmployee(this)">
+            Edit
+            </button>
+            <button class="btn btn-sm btn-danger" onclick="deleteEmployee(this)">
+            Delete
+            </button>
+            `;
+
+            tr.append(tdName, tdPhone, tdActions);
+
+            document.getElementById("data").appendChild(tr);
+            document.getElementById("Ename").value = "";
+            document.getElementById("phNo").value = "";
+            }
+
+    }
+        function editEmployee(button) {
+      let row = button.closest("tr");
+      let nameCell = row.cells[0];
+      let phoneCell = row.cells[1];
+
+      let newName = prompt("Edit Employee Name:", nameCell.textContent);
+      let newPhone = prompt("Edit Phone Number:", phoneCell.textContent);
+
+      if (newName && newPhone) {
+        nameCell.textContent = newName.trim();
+        phoneCell.textContent = newPhone.trim();
+      }
+    }
+
+    function deleteEmployee(button) {
+      if (confirm("Are you sure you want to delete this employee?")) {
+        button.closest("tr").remove();
+      }
+    }
+        
+            
+
+
+
+
+    </script>
+
+</body>
+</html>
